@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  THIS IS YOUR PORTFOLIO HOMEPAGE.
+  The file MUST be named exactly: index.html   (lowercase)
+  GitHub Pages looks for "index.html" as the front door.
+  Everywhere you see [SQUARE BRACKETS], replace with your info.
+  ============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- This line is what makes the site look right on phones. Leave it. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[YOUR NAME] — Portfolio</title>
+
+  <style>
+    /* ----------------------------------------------------------
+       ONE PLACE TO CONTROL FONTS, COLORS, AND SPACING.
+       Change a value here and it updates across the whole page.
+       (This is the "consistent fonts, colors, spacing" checklist item.)
+       ---------------------------------------------------------- */
+    :root {
+      --ink:        #1a2230;   /* main text color   */
+      --muted:      #5a6472;   /* softer gray text  */
+      --accent:     #1f6f78;   /* your one accent color (links, highlights) */
+      --accent-dk:  #14535a;   /* darker accent for hover */
+      --bg:         #ffffff;   /* page background   */
+      --panel:      #f6f7f9;   /* light section background */
+      --border:     #e2e6ec;   /* thin lines & card edges  */
+
+      --space:      1.25rem;   /* base spacing unit */
+      --maxwidth:   860px;     /* how wide content gets on big screens */
+
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+              Helvetica, Arial, sans-serif;
+    }
+
+    /* --- basic reset so spacing is predictable --- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* keeps everything in a centered column with breathing room */
+    .wrap {
+      max-width: var(--maxwidth);
+      margin: 0 auto;
+      padding: 0 var(--space);
+    }
+
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-dk); }
+    /* visible outline when tabbing with the keyboard (accessibility) */
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    h1 { font-size: 2.2rem; line-height: 1.2; }
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 2px solid var(--border);
+    }
+    p { margin-bottom: 0.8rem; color: var(--muted); }
+    section { padding: calc(var(--space) * 2) 0; }
+
+    /* ---------- OPTIONAL top bar for the DAE logo ---------- */
+    /* The checklist asks students to add the DAE logo. For YOUR OWN
+       practice portfolio this is optional — delete this whole <header>
+       block if you don't want it. */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 0;
+    }
+    .topbar img { height: 34px; width: auto; display: block; }
+
+    /* ---------- HERO: photo + name + one-line pitch ---------- */
+    .hero {
+      display: flex;
+      gap: calc(var(--space) * 1.5);
+      align-items: center;
+      flex-wrap: wrap;               /* stacks on small screens */
+    }
+    .hero img.headshot {
+      width: 150px; height: 150px;
+      border-radius: 50%;            /* circular photo */
+      object-fit: cover;             /* stops the photo stretching */
+      border: 3px solid var(--border);
+    }
+    .hero .intro { flex: 1; min-width: 240px; }
+    .hero .role { color: var(--accent); font-weight: 600; margin: 0.2rem 0; }
+    .hero .grad { color: var(--muted); font-size: 0.95rem; }
+
+    /* ---------- PROJECTS as simple cards ---------- */
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;   /* two across on desktop */
+      gap: var(--space);
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+    .card img { width: 100%; height: 160px; object-fit: cover; display: block; background: var(--panel); }
+    .card .body { padding: 1rem; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+
+    /* ---------- CONTACT ---------- */
+    .contact { background: var(--panel); border-radius: 10px; padding: var(--space); }
+    .contact ul { list-style: none; }
+    .contact li { margin-bottom: 0.4rem; }
+
+    footer { color: var(--muted); font-size: 0.9rem; text-align: center; padding: calc(var(--space) * 2) 0; }
+
+    /* ----------------------------------------------------------
+       MOBILE: when the screen is narrow, stack the project cards.
+       This is the "looks good on mobile AND desktop" checklist item.
+       ---------------------------------------------------------- */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      .projects { grid-template-columns: 1fr; }  /* one card per row */
+      .hero { justify-content: center; text-align: center; }
+    }
+
+    /* respect users who turn off animations */
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ OPTIONAL: DAE LOGO BAR (delete if not wanted) ============ -->
+  <!-- Put a file named  dae-logo.png  in the repo, then this shows it. -->
+  <header class="topbar">
+    <div class="wrap">
+      <img src="dae-logo.png" alt="DAE logo" />
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ================= HERO: photo, name, grad date ================= -->
+    <!-- Checklist: full name • graduation date • professional headshot -->
+    <section class="hero">
+      <!-- Name your photo file EXACTLY  headshot.jpg  and put it in the repo.
+           No leading slash in the src — that keeps images from breaking. -->
+      <img class="headshot" src="headshot.jpg" alt="Photo of [YOUR NAME]" />
+      <div class="intro">
+        <h1>[YOUR NAME]</h1>
+        <p class="role">[YOUR ROLE — e.g. Data Scientist &amp; AI Educator]</p>
+        <p class="grad">Graduating [MONTH YEAR]</p>
+      </div>
+    </section>
+
+    <!-- ================= CAREER ASPIRATIONS / GOALS ================= -->
+    <!-- Checklist: future goals, work environment, preferred roles, ideal
+         job, kind of team you want to work with. -->
+    <section>
+      <h2>What I'm looking for</h2>
+      <p>[Describe the kind of work you want next: the roles you're aiming
+         for, the type of team and environment where you do your best work,
+         and what an ideal job looks like for you. Two or three sentences.]</p>
+    </section>
+
+    <!-- ================= ABOUT ME ================= -->
+    <!-- Checklist: interests, values, aspirations. -->
+    <section>
+      <h2>About me</h2>
+      <p>[A short paragraph about who you are — your interests, what you
+         care about, and where you're headed. Write it the way you'd talk,
+         not like a resume.]</p>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <!-- Checklist: link 2–3 of your best projects, each with a
+         description and an image. Copy a <div class="card"> block to
+         add more. Put project images in the repo (e.g. project1.jpg). -->
+    <section>
+      <h2>Projects</h2>
+      <div class="projects">
+
+        <div class="card">
+          <img src="project1.jpg" alt="Screenshot of [PROJECT 1 NAME]" />
+          <div class="body">
+            <h3>[PROJECT 1 NAME]</h3>
+            <p>[One or two sentences: what it does and what you built.]</p>
+            <a href="[LINK TO PROJECT OR ITS GITHUB REPO]">View project →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="project2.jpg" alt="Screenshot of [PROJECT 2 NAME]" />
+          <div class="body">
+            <h3>[PROJECT 2 NAME]</h3>
+            <p>[One or two sentences: what it does and what you built.]</p>
+            <a href="[LINK TO PROJECT OR ITS GITHUB REPO]">View project →</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <!-- Checklist: email, LinkedIn, GitHub link. -->
+    <section>
+      <h2>Get in touch</h2>
+      <div class="contact">
+        <ul>
+          <li>Email: <a href="mailto:[YOUR EMAIL]">[YOUR EMAIL]</a></li>
+          <li>LinkedIn: <a href="[YOUR LINKEDIN URL]">[your LinkedIn]</a></li>
+          <li>GitHub: <a href="[YOUR GITHUB URL]">[your GitHub]</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © <span>[YEAR]</span> [YOUR NAME]
+  </footer>
+
+</body>
+</html>
